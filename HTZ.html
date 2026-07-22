@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hrangturzo High School Marksheet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 10px 5px;
+            color: #111;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Title Headers */
+        h1 {
+            text-align: center;
+            color: #0b2559;
+            font-size: clamp(18px, 5vw, 32px);
+            font-weight: 800;
+            margin-bottom: 2px;
+            white-space: nowrap;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: clamp(13px, 3.5vw, 18px);
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        /* Full Width Double Lines */
+        .double-line {
+            width: 100%;
+            border-top: 2px solid #0b2559;
+            border-bottom: 1px solid #0b2559;
+            height: 3px;
+            margin-bottom: 12px;
+        }
+
+        /* Multi-Row Header Settings Bar */
+        .info-bar {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: clamp(10px, 2.5vw, 13px);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .info-bar label {
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .info-bar input {
+            padding: 4px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            font-size: inherit;
+            text-align: center;
+            background-color: #ffffff;
+        }
+        .info-bar input.class-field { width: 50px; }
+        .info-bar input.num-field { width: 55px; }
+        .info-bar input.date-field { width: 90px; }
+        
+        /* Uneditable Fields Styling */
+        .info-bar input[readonly] {
+            background-color: #e9ecef;
+            color: #495057;
+            cursor: not-allowed;
+            border-color: #ccc;
+        }
+
+        /* Non-Swipeable Table Setup */
+        table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #a0a0a0;
+            text-align: center;
+            padding: 5px 2px;
+            font-size: clamp(9px, 2.3vw, 13px);
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #0b2559;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 6px 1px;
+            line-height: 1.15;
+        }
+
+        /* Entry Table Columns */
+        #entryTable th:nth-child(1) { width: 9%; }   /* R.NO */
+        #entryTable th:nth-child(2) { width: 27%; }  /* NAME */
+        #entryTable th:nth-child(3) { width: 12.8%; }/* ENG */
+        #entryTable th:nth-child(4) { width: 12.8%; }/* MIZO */
+        #entryTable th:nth-child(5) { width: 12.8%; }/* MATH */
+        #entryTable th:nth-child(6) { width: 12.8%; }/* S.S */
+        #entryTable th:nth-child(7) { width: 12.8%; }/* SCIENCE */
+
+        /* Result Table Columns */
+        #resultTable th:nth-child(1) { width: 7%; }  /* R.NO */
+        #resultTable th:nth-child(2) { width: 23%; } /* NAME */
+        #resultTable th:nth-child(3),
+        #resultTable th:nth-child(4),
+        #resultTable th:nth-child(5),
+        #resultTable th:nth-child(6),
+        #resultTable th:nth-child(7) { width: 9.5%; }/* Subjects */
+        #resultTable th:nth-child(8) { width: 8.5%; }/* TOTAL */
+        #resultTable th:nth-child(9) { width: 8.5%; }/* DIV */
+        #resultTable th:nth-child(10) { width: 8%; } /* POSITION */
+
+        /* Form Controls */
+        table input[type="text"], 
+        table input[type="number"] {
+            width: 100%;
+            padding: 3px 2px;
+            border: 1px solid #bbb;
+            border-radius: 2px;
+            font-size: inherit;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        table input.s-name {
+            text-align: left;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #0b2559;
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            font-size: clamp(13px, 3.5vw, 16px);
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:active {
+            background-color: #143d8d;
+        }
+
+        /* Result Output Section */
+        #resultSection {
+            display: none;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px dashed #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="inputSection">
+    <h1>HRANGTURZO HIGH SCHOOL</h1>
+    <div class="subtitle">MARKSHEET</div>
+    
+    <div class="double-line"></div>
+
+    <div class="info-bar">
+        <div class="info-row">
+            <label>Class: <input type="text" id="subClassInput" class="class-field" value=""></label>
+            <label>Total Subjects: <input type="number" id="totalSubjectsInput" class="num-field" value=""></label>
+            <label>Full Mark: <input type="number" id="maxMarksInput" class="num-field" value=""></label>
+        </div>
+        <div class="info-row">
+            <label>Full Mark per Subject: <input type="number" id="fullMarksInput" class="num-field" value="" readonly></label>
+            <label>Date: <input type="text" id="dateInput" class="date-field" value="" readonly></label>
+        </div>
+    </div>
+
+    <table id="entryTable">
+        <thead>
+            <tr>
+                <th>R.NO</th>
+                <th>NAME</th>
+                <th>ENG</th>
+                <th>MIZO</th>
+                <th>MATH</th>
+                <th>S.S</th>
+                <th>SCIENCE</th>
+            </tr>
+        </thead>
+        <tbody id="studentBody">
+            <tr>
+                <td>1</td>
+                <td><input type="text" class="s-name" value=""></td>
+                <td><input type="number" class="s-eng" min="0"></td>
+                <td><input type="number" class="s-miz" min="0"></td>
+                <td><input type="number" class="s-mat" min="0"></td>
+                <td><input type="number" class="s-soc" min="0"></td>
+                <td><input type="number" class="s-sci" min="0"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="button-group">
+        <button type="button" onclick="addRow()">Add</button>
+        <button type="button" onclick="generateResult()">Result</button>
+    </div>
+</div>
+
+<div class="container" id="resultSection">
+    <h1>HRANGTURZO HIGH SCHOOL</h1>
+    <div class="subtitle">MARKSHEET</div>
+    
+    <div class="double-line"></div>
+
+    <div class="info-bar" style="background-color: transparent; border: none;">
+        <div class="info-row">
+            <label>Class: <span id="resSubClass">___</span></label>
+            <label>Date: <span id="resDate">___</span></label>
+        </div>
+    </div>
+
+    <table id="resultTable">
+        <thead>
+            <tr>
+                <th>R.NO</th>
+                <th style="text-align: left; padding-left: 4px;">NAME</th>
+                <th>ENG</th>
+                <th>MIZO</th>
+                <th>MATH</th>
+                <th>SCIENCE</th>
+                <th>S.S</th>
+                <th>TOTAL</th>
+                <th>DIV</th>
+                <th>POSITION</th>
+            </tr>
+        </thead>
+        <tbody id="resultBody">
+            </tbody>
+    </table>
+</div>
+
+<script>
+    let rollCount = 1;
+
+    // Auto-fill Current Date for Mizoram, India (DD/MM/YYYY)
+    window.addEventListener('DOMContentLoaded', () => {
+        const today = new Date();
+        const dd = String(today.getDate()).padStart(2, '0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const yyyy = today.getFullYear();
+        document.getElementById('dateInput').value = `${dd}/${mm}/${yyyy}`;
+    });
+
+    // Auto-calculate "Full Mark per Subject"
+    document.getElementById('maxMarksInput').addEventListener('input', calculatePerSubjectMark);
+    document.getElementById('totalSubjectsInput').addEventListener('input', calculatePerSubjectMark);
+
+    function calculatePerSubjectMark() {
+        const maxMark = parseFloat(document.getElementById('maxMarksInput').value) || 0;
+        const totalSubs = parseFloat(document.getElementById('totalSubjectsInput').value) || 0;
+        
+        if (totalSubs > 0 && maxMark > 0) {
+            const perSub = (maxMark / totalSubs);
+            document.getElementById('fullMarksInput').value = Math.round(perSub * 100) / 100;
+        } else {
+            document.getElementById('fullMarksInput').value = "";
+        }
+    }
+
+    // Add Student Row
+    function addRow() {
+        rollCount++;
+        const tbody = document.getElementById('studentBody');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${rollCount}</td>
+            <td><input type="text" class="s-name" value=""></td>
+            <td><input type="number" class="s-eng" min="0"></td>
+            <td><input type="number" class="s-miz" min="0"></td>
+            <td><input type="number" class="s-mat" min="0"></td>
+            <td><input type="number" class="s-soc" min="0"></td>
+            <td><input type="number" class="s-sci" min="0"></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // Ordinal Helper (1st, 2nd, 3rd...)
+    function getOrdinal(n) {
+        let s = ["th", "st", "nd", "rd"];
+        let v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    // Main Calculation Logic
+    function generateResult() {
+        const classVal = document.getElementById('subClassInput').value || "___";
+        const dateVal = document.getElementById('dateInput').value || "___";
+
+        const perSubjectMax = parseFloat(document.getElementById('fullMarksInput').value) || 100;
+        const overallMax = parseFloat(document.getElementById('maxMarksInput').value) || (perSubjectMax * 5);
+
+        // Individual subject pass criterion (33%)
+        const passPerSubject = perSubjectMax * 0.33;
+
+        document.getElementById('resSubClass').innerText = classVal;
+        document.getElementById('resDate').innerText = dateVal;
+
+        const rows = document.querySelectorAll('#studentBody tr');
+        let students = [];
+
+        rows.forEach((row, idx) => {
+            let nameInput = row.querySelector('.s-name').value.trim();
+            if (!nameInput) return;
+
+            let eng = parseFloat(row.querySelector('.s-eng').value) || 0;
+            let miz = parseFloat(row.querySelector('.s-miz').value) || 0;
+            let mat = parseFloat(row.querySelector('.s-mat').value) || 0;
+            let soc = parseFloat(row.querySelector('.s-soc').value) || 0;
+            let sci = parseFloat(row.querySelector('.s-sci').value) || 0;
+
+            let total = eng + miz + mat + soc + sci;
+
+            // Fail Rule: Any single subject < 33% OR overall aggregate < 33%
+            let isFail = (eng < passPerSubject || miz < passPerSubject || mat < passPerSubject || soc < passPerSubject || sci < passPerSubject || total < (overallMax * 0.33));
+
+            let percentage = (total / overallMax) * 100;
+
+            let division = "F";
+            if (!isFail) {
+                if (percentage >= 75) division = "Distinction";
+                else if (percentage >= 60) division = "I";
+                else if (percentage >= 50) division = "II";
+                else if (percentage >= 33) division = "III";
+            }
+
+            students.push({
+                roll: idx + 1,
+                name: nameInput,
+                eng: eng,
+                miz: miz,
+                mat: mat,
+                sci: sci,
+                soc: soc,
+                total: total,
+                isFail: isFail,
+                division: division,
+                position: "-"
+            });
+        });
+
+        // Rank Passing Students with Tie Logic
+        let passed = students.filter(s => !s.isFail).sort((a, b) => b.total - a.total);
+        
+        let rank = 1;
+        for (let i = 0; i < passed.length; i++) {
+            if (i > 0 && passed[i].total < passed[i - 1].total) {
+                rank++;
+            }
+            passed[i].position = getOrdinal(rank);
+        }
+
+        // Output Result Rows
+        const resBody = document.getElementById('resultBody');
+        resBody.innerHTML = '';
+
+        students.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${s.roll}</td>
+                <td style="text-align: left; padding-left: 3px;">${s.name}</td>
+                <td>${s.eng}</td>
+                <td>${s.miz}</td>
+                <td>${s.mat}</td>
+                <td>${s.sci}</td>
+                <td>${s.soc}</td>
+                <td>${s.total}</td>
+                <td>${s.division}</td>
+                <td>${s.position}</td>
+            `;
+            resBody.appendChild(tr);
+        });
+
+        // Show Result Section
+        const resSec = document.getElementById('resultSection');
+        resSec.style.display = 'block';
+        resSec.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
